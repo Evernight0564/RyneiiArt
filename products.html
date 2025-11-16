@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower - Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1126;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1126;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #9d7bb8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1126;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9d7bb8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons a {
+            color: #1a1126;
+            transition: color 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: #9d7bb8;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #f5f0fb 0%, #e7daf7 100%);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #1a1126;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #4a4058;
+        }
+
+        .products {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #e7daf7;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #e7daf7, #d4c5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image::after {
+            content: 'Add Product Image';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(26, 17, 38, 0.3);
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .product-image:has(img[src]:not([src=""]))::after {
+            display: none;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #9d7bb8;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a1126;
+        }
+
+        .product-info p {
+            color: #4a4058;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #9d7bb8;
+            margin-bottom: 1rem;
+        }
+
+        .product-details {
+            background: #f5f0fb;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .product-details.show {
+            display: block;
+        }
+
+        .product-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-details li {
+            padding: 0.3rem 0;
+            color: #1a1126;
+        }
+
+        .product-details li:before {
+            content: "✓ ";
+            color: #9d7bb8;
+            font-weight: bold;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #1a1126;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #9d7bb8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a1126;
+            border: 2px solid #e7daf7;
+        }
+
+        .btn-secondary:hover {
+            background: #e7daf7;
+        }
+
+        footer {
+            background: #1a1126;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #e7daf7;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #9d7bb8;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1a1126;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Ryneii<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="commission.html">Commission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <section class="page-header">
+        <h1>Products🌿</h1>
+        <p>Click "Show Details" to learn more!</p>
+    </section>
+
+    <section class="products">
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">New!</span>
+                    <img src="images/p1.png" alt="Art Print Set">
+                </div>
+                <div class="product-info">
+                    <h3>Lucky love brush</h3>
+                    <p>Brush I like to use! This brush gives you automatically sharp lines every time no need to worry about pressure sensitivity :D</p>
+                    <div class="product-price">12.00฿</div>
+                    <div class="product-details" id="details-1">
+                        <ul>
+                            <li>perfect for line art</li>
+                            <li>Commercial Use: Allowed</li>
+                            <li>Resale: Not Allowed</li>
+                            <li>Giveaways: Not Allowed</li>
+                            <li>Can be use for rendering too!</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary" onclick="toggleDetails('details-1', this)">Show Details</button>
+                        <a href="contact.html" class="btn btn-primary">Contact to Buy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/p2.png" alt="Floral Sticker Pack">
+                </div>
+                <div class="product-info">
+                    <h3>5 Stamps Loyalty card : Hu Tao Themed</h3>
+                    <p>5 Stamps Loyalty Card with Hu Tao from Genshin Impact themed with customizable shop name and reward details</p>
+                    <div class="product-price">65.00฿</div>
+                    <div class="product-details" id="details-2">
+                        <ul>
+                            <li>Commercial Use: Allowed</li>
+                            <li>Resale: Not Allowed</li>
+                            <li>Giveaways: Not Allowed</li>
+                            <li>Includes 6 PNG files</li>
+                            <li>Free separate decoration assets/set included</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary" onclick="toggleDetails('details-2', this)">Show Details</button>
+                        <a href="contact.html" class="btn btn-primary">Contact to Buy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/p3.png" alt="Custom Sketchbook">
+                </div>
+                <div class="product-info">
+                    <h3>5 Stamps Loyalty card : Kokomi Themed</h3>
+                    <p>5 Stamps Loyalty Card with Kokomi from Genshin Impact themed with customizable shop name and reward details</p>
+                    <div class="product-price">50.00฿</div>
+                    <div class="product-details" id="details-3">
+                        <ul>
+                            <li>Commercial Use: Allowed</li>
+                            <li>Resale: Not Allowed</li>
+                            <li>Giveaways: Not Allowed</li>
+                            <li>Includes 6 PNG files</li>
+                            <li>Free separate decoration assets/set included</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary" onclick="toggleDetails('details-3', this)">Show Details</button>
+                        <a href="contact.html" class="btn btn-primary">Contact to Buy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/p4.png" alt="Original Painting">
+                </div>
+                <div class="product-info">
+                    <h3>YCH Base: Chibi Headshot</h3>
+                    <p>This Chibi YCH Base is highly adaptable for various purposes, such as creating Icons or Emotes!</p>
+                    <div class="product-price">20.00฿</div>
+                    <div class="product-details" id="details-4">
+                        <ul>
+                            <li>3 eye style variations</li>
+                            <li>3 mouth style variations</li>
+                            <li>5 selectable hand poses</li>
+                            <li>Delivered as a PSD file</li>
+                            <li>Commercial Use: Allowed</li>
+                            <li>Resale: Not Allowed</li>
+                            <li>Giveaways: Not Allowed</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary" onclick="toggleDetails('details-4', this)">Show Details</button>
+                        <a href="contact.html" class="btn btn-primary">Contact to Buy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">Popular</span>
+                    <img src="images/p5.png" alt="Greeting Card Set">
+                </div>
+                <div class="product-info">
+                    <h3>YCH base : Chibi full body</h3>
+                    <p>This base is perfect for those looking to create Chibi adopts, custom designs, and their own OCs!</p>
+                    <div class="product-price">25.00฿</div>
+                    <div class="product-details" id="details-5">
+                        <ul>
+                            <li>3 eye style variations</li>
+                            <li>3 mouth style variations</li>
+                            <li>Delivered as a PSD file</li>
+                            <li>3 free preset background</li>
+                            <li>Commercial Use: Allowed</li>
+                            <li>Resale: Not Allowed</li>
+                            <li>Giveaways: Not Allowed</li>
+                        </ul>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-secondary" onclick="toggleDetails('details-5', this)">Show Details</button>
+                        <a href="contact.html" class="btn btn-primary">Contact to Buy</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <p>© Ryneii, with love and passion💜</p>
+        <p>Follow me on social media for updates! </p>
+    </footer>
+
+    <script>
+        function toggleDetails(detailsId, button) {
+            const details = document.getElementById(detailsId);
+            details.classList.toggle('show');
+            
+            if (details.classList.contains('show')) {
+                button.textContent = 'Hide Details';
+            } else {
+                button.textContent = 'Show Details';
+            }
+        }
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

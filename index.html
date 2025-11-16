@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1126;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1126;
+        }
+
+        .logo span {
+            color: #9d7bb8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1126;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9d7bb8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons a {
+            color: #1a1126;
+            transition: color 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: #9d7bb8;
+        }
+
+        .hero {
+            background-image: url('https://i.pinimg.com/1200x/4c/75/ab/4c75ab3ace65e5856de564d44033d850.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 3rem;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #1a1126;
+        }
+
+        .hero-content h2 {
+            font-size: 2rem;
+            color: #9d7bb8;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #4a4058;
+            line-height: 1.8;
+        }
+
+        .btn {
+            background: #1a1126;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #9d7bb8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(157, 123, 184, 0.4);
+        }
+        .hero-image {
+            display: none;
+        }
+        .welcome {
+            padding: 4rem 5%;
+            text-align: center;
+            background: white;
+        }
+
+        .welcome h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1126;
+        }
+
+        .welcome p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #4a4058;
+            line-height: 1.8;
+        }
+
+        /* Art Gallery */
+        .gallery {
+            padding: 4rem 5%;
+            background: linear-gradient(180deg, white 0%, #f5f0fb 100%); 
+        }
+
+        .gallery h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1a1126;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(157, 123, 184, 0.3);
+        }
+
+        .gallery-item-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, #e7daf7, #d4c5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item-image::after {
+            content: 'Add Your Image Here';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(26, 17, 38, 0.3);
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .gallery-item-image:has(img[src])::after {
+            display: none;
+        }
+
+        footer {
+            background: #1a1126;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #e7daf7;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #9d7bb8;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1a1126;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            .hero-content {
+
+                margin: 0 auto; 
+                max-width: 90%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Ryneii<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="commission.html">Commission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ryneii / Ryn</h1>
+            <h2>Writer, Artist and Translator🩷</h2>
+            <p>Welcome to my website! You can see my products and commission details here, Please contact me if interested! This website is for my art alone if you're interested in my writing and translate work you can find them in contact page!</p>
+            <a href="products.html" class="btn">Shop now</a>
+        </div>
+        </section>
+    <section class="welcome">
+        <h2>Welcome to my art gallery! 🌼</h2>
+        <p>Hi everyone! Welcome to my website. I genuinely enjoy drawing, writing novels, and translation, but this site is specifically dedicated to showcasing my artwork. Take a moment to browse my portfolio below! If any of my past pieces catch your eye, you can head over to the commission page for details on how I can create something custom just for you. I also offer other helpful products, like brushes qr code for ibispaintX or drawing bases! Feel free to look through the product selection, details, and pricing, and then reach out to me directly if you're ready to purchase. I hope you have a great day! 💖</p>
+    </section>
+
+    <section class="gallery">
+        <h2>Featured Artwork</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/cotton.png" alt="Artwork 1">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/hbdmom.png" alt="Artwork 2">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/hbdjarr.png" alt="Artwork 3">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/hbdc.png" alt="Artwork 4">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/red.png" alt="Artwork 5">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/dd.png" alt="Artwork 6">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/Maria.png" alt="Artwork 7">
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/winter.png" alt="Artwork 7">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© Ryneii, with love and passion💜</p>
+        <p>Follow me on social media for updates! </p>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

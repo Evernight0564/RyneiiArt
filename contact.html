@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower - Contact</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1126;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1126;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #9d7bb8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1126;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9d7bb8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons a {
+            color: #1a1126;
+            transition: color 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: #9d7bb8;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f5f0fb 0%, #e7daf7 100%);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #1a1126;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #4a4058;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: #f5f0fb;
+            padding: 2.5rem;
+            border-radius: 20px;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #1a1126;
+        }
+
+        .contact-info p {
+            color: #4a4058;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .contact-method:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #9d7bb8;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method-info h3 {
+            color: #1a1126;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-method-info a {
+            color: #9d7bb8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-method-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Social Media Section */
+        .social-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid #e7daf7;
+        }
+
+        .social-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #1a1126;
+            text-align: center;
+        }
+
+        .social-section p {
+            color: #4a4058;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #f5f0fb 0%, #e7daf7 100%);
+            border-radius: 15px;
+            text-decoration: none;
+            color: #1a1126;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(157, 123, 184, 0.3);
+        }
+
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 5%;
+            background: linear-gradient(180deg, white 0%, #f5f0fb 100%);
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1126;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-item h3 {
+            color: #1a1126;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            color: #4a4058;
+            line-height: 1.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #9d7bb8 0%, #7a5f94 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #1a1126;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1126;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #e7daf7;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #9d7bb8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1a1126;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">Ryneii<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="commission.html">Commission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Welcome! 💌</h1>
+        <p>If you have any questions or are interested in commissioning a piece, please feel free to contact me!</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>Ways to contact me</h2>
+                <p>Feel free to reach out through any of these methods. I typically respond within 1-12 hours if I'm not busy!</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-method-info">
+                            <h3>Twitter</h3>
+                            <a href="https://twitter.com/@RyneiiV3" target="_blank">@RyneiiV3</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">🤍</div>
+                        <div class="contact-method-info">
+                            <h3>Discord</h3>
+                            <a>spiderlilyws</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-method-info">
+                            <h3>Response Time</h3>
+                            <span style="color: #4a4058;">Usually within 1-12 hours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="social-section">
+                <h2>Follow Me!</h2>
+                <p>Link to all my social media and works are here!</p>
+                
+                <div class="social-links">
+                    <a href="https://www.instagram.com/aizelixx/" target="_blank" class="social-link">
+                        Instagram
+                    </a>
+
+                    <a href="https://x.com/RyneiiV3" target="_blank" class="social-link">
+                        Twitter
+                    </a>
+
+                    <a href="https://www.youtube.com/@Lycriatahuhu" target="_blank" class="social-link">
+                        Lycriata
+                    </a>
+
+                    <a href="https://bsky.app/profile/negativecat444.bsky.social" target="_blank" class="social-link">
+                        Bluesky
+                    </a>
+
+                    <a href="https://www.readawrite.com/a/f527eae3ee922ba54a3fd47418056ea2" target="_blank" class="social-link">
+                        Translate novel
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=100081003519233" target="_blank" class="social-link">
+                        Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions 💭</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h3>How long does it take to complete a commission?</h3>
+                <p>Depending on the complexity and if I'm available since I do commission while study, commissions typically take 1-10 days. Rush orders are available for an additional fee!</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What payment methods do you accept?</h3>
+                <p>I currently accept payments only through Thai bank transfers. A 50% deposit is required before work can begin.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I request changes after the sketch is approved?</h3>
+                <p>I will send you the work at each stage for your confirmation and revisions. If you wish to make changes to a stage that has already been approved, there will be a small additional charge of 5-20 THB per revision for major changes. Minor adjustments can still be made at no extra cost.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Do you offer refunds?</h3>
+                <p>If work has not yet begun, I can offer you a full refund. However, if the work has already commenced, the refund will be 60% of the total amount transferred.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I use the artwork commercially?</h3>
+                <p>Commercial rights are available for an additional fee of 2x the full base price of the commission. Please let me know in advance if you intend to use the work commercially.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How will I receive the final artwork?</h3>
+                <p>I can deliver the final work via either Email or Google Drive. The choice of delivery method is yours. Please be aware that Google Drive folder will be deleted 3 months after the project completion date.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Got more questions? ✨</h2>
+        <p>feel free to ask any questions you may have via my Discord or Twitter!</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© Ryneii, with love and passion💜</p>
+        <p>Thank you for visiting!</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>

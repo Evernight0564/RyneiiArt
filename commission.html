@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1126;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a1126;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #9d7bb8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1126;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #9d7bb8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons a {
+            color: #1a1126;
+            transition: color 0.3s;
+        }
+
+        .nav-icons a:hover {
+            color: #9d7bb8;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #f5f0fb 0%, #e7daf7 100%);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #1a1126;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #4a4058;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Commission Info */
+        .commission-info {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .info-section {
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            background: #f5f0fb;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .info-section h2 {
+            color: #1a1126;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .info-section p {
+            color: #4a4058;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            padding: 0.5rem 0;
+            color: #1a1126;
+            font-size: 1.1rem;
+        }
+
+        .info-section li:before {
+            content: "✓ ";
+            color: #9d7bb8;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Pricing Table */
+        .pricing-table-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-table {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            border-collapse: collapse;
+        }
+
+        .pricing-table thead {
+            background: linear-gradient(135deg, #e7daf7 0%, #d4c5e8 100%);
+        }
+
+        .pricing-table th {
+            padding: 1.5rem 1rem;
+            color: #1a1126;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 3px solid #9d7bb8;
+        }
+
+        .pricing-table th:first-child {
+            text-align: left;
+            padding-left: 2rem;
+        }
+
+        .pricing-table tbody tr {
+            border-bottom: 1px solid #e7daf7;
+        }
+
+        .pricing-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-table tbody tr:hover {
+            background: #f5f0fb;
+        }
+
+        .pricing-table td {
+            padding: 1.2rem 1rem;
+            text-align: center;
+            font-size: 1.05rem;
+            color: #4a4058;
+        }
+
+        .pricing-table td:first-child {
+            font-weight: 600;
+            color: #1a1126;
+            font-size: 1.05rem;
+            text-align: left;
+            padding-left: 2rem;
+        }
+
+        .pricing-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f5f0fb 0%, #e7daf7 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .pricing-note p {
+            color: #1a1126;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .pricing-note strong {
+            color: #9d7bb8;
+            font-size: 1.2rem;
+        }
+
+        .order-button-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            padding: 1rem 2.5rem;
+            background: #1a1126;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: #9d7bb8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(157, 123, 184, 0.4);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 4rem 5%;
+            background: linear-gradient(180deg, white 0%, #f5f0fb 50%);
+        }
+
+        .pricing-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1126;
+        }
+
+        /* Process Timeline */
+        .process-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .process-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1126;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .timeline-number {
+            background: #9d7bb8;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #f5f0fb;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .timeline-content h3 {
+            color: #1a1126;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: #4a4058;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1126;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #e7daf7;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #9d7bb8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #1a1126;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .pricing-table {
+                font-size: 0.9rem;
+            }
+
+            .pricing-table th,
+            .pricing-table td {
+                padding: 0.9rem 0.4rem;
+                font-size: 0.85rem;
+            }
+
+            .pricing-table th:first-child,
+            .pricing-table td:first-child {
+                padding-left: 1rem;
+            }
+
+            .pricing-note {
+                padding: 1rem;
+            }
+
+            .pricing-note p {
+                font-size: 0.95rem;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-number {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">Ryneii<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="commission.html">Commission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Commission Status : Close</h1>
+        <p>I'm taking break from commission until next year, Sorry for inconvenience 💐</p>
+    </section>
+
+    <!-- Commission Info -->
+    <section class="commission-info">
+        <div class="info-section">
+            <h2>What I Offer</h2>
+            <p>My drawing commission details are listed below. In addition to the artwork specified on this site, I also offer services such as costume design, creating Google Sheet commission queues, and translation work in both Chinese and English. If you are interested in any of these extra services, please feel free to contact me to inquire about pricing. And, of course, if you have any questions about anything at all, please reach out!</p>
+        </div>
+
+        <div class="info-section">
+            <h2>What I Will Draw</h2>
+            <ul>
+                <li>Original characters (OCs)</li>
+                <li>Fan art</li>
+                <li>Gore and violence</li>
+                <li>Clothing design</li>
+                <li>yumeship</li>
+                <li>BL/GL/HL</li>
+                <li>Girl, Boy, Pretty woman and man</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2>What I Won't Draw</h2>
+            <ul>
+                <li>NSFW/explicit content</li>
+                <li>Handsome man, muscular character, old people</li>
+                <li>Hate symbols or offensive imagery</li>
+                <li>Mecha or complex machinery</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <h2>Commission Price 💜</h2>
+        
+        <div class="pricing-table-container">
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Scale</th>
+                        <th>Sketch</th>
+                        <th>Lineart</th>
+                        <th>Rough Render</th>
+                        <th>Full Render</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Head shot</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>25฿</td>
+                        <td>35฿</td>
+                    </tr>
+                    <tr>
+                        <td>Bust shot</td>
+                        <td>20฿</td>
+                        <td>30฿</td>
+                        <td>40฿</td>
+                        <td>60฿</td>
+                    </tr>
+                    <tr>
+                        <td>Half body</td>
+                        <td>35฿</td>
+                        <td>45฿</td>
+                        <td>55฿</td>
+                        <td>75฿</td>
+                    </tr>
+                    <tr>
+                        <td>Full body</td>
+                        <td>45฿</td>
+                        <td>60฿</td>
+                        <td>80฿</td>
+                        <td>100฿</td>
+                    </tr>
+                    <tr>
+                        <td>Chibi</td>
+                        <td>-</td>
+                        <td>25฿</td>
+                        <td>35฿</td>
+                        <td>45฿</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="pricing-note">
+                <p><strong>Add Background</strong> + 10-50฿ up to how hard it is</p>
+                <p><strong>Add Character</strong> 40% of base price of the first character</p>
+                <p><strong>Custom design</strong> price start at 50฿</p>
+                <p><strong>Commercial rights</strong> 2x the full base price of the commission</p>
+                <p style="font-size: 0.95rem; margin-top: 0.5rem;">(The price might change depend on the details)</p>
+            </div>
+
+            <div class="order-button-container">
+                <a href="contact.html" class="btn">Contact to Order</a>
+            </div>
+        </div>
+    </section>
+    <!-- Process Timeline -->
+    <section class="process-section">
+        <h2>Commission Process 📝</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-content">
+                    <h3>Contact Me</h3>
+                    <p>Send me a message with your idea! Include references, descriptions, and any specific details you'd like.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <h3>Discussion & Quote</h3>
+                    <p>We'll discuss your vision and I'll provide a final quote based on complexity. Once agreed, I'll send payment details.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-content">
+                    <h3>Sketch Approval</h3>
+                    <p>I'll create a rough sketch for your approval. This is when we can make major changes!</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <h3>Work in Progress</h3>
+                    <p>I'll send you progress updates as I work on your commission. Minor adjustments can be made during this stage.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">5</div>
+                <div class="timeline-content">
+                    <h3>Final Delivery</h3>
+                    <p>You'll receive the final high-resolution artwork! I'll send it via email or your preferred method.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© Ryneii, with love and passion💜</p>
+        <p>Follow me on social media for updates! </p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
